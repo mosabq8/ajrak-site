@@ -6,17 +6,25 @@
 <meta property="og:title" content="وصلتك دعوة إلى أجرك"><meta property="og:description" content="مصحف وختمة وأذكار ومواقيت صلاة، بتصميم كويتي."><meta property="og:image" content="https://ajrak.app/img/share.jpg">
 <meta name="theme-color" content="#0a2f38"><link rel="icon" href="../favicon.png">
 <link rel="stylesheet" href="../fonts/fonts.css"><link rel="stylesheet" href="../style.css">
-<style>.inv{max-width:460px;margin:0 auto;padding:40px 20px 56px;text-align:center}.inv>img{display:block;margin:0 auto;border-radius:20px}.inv h1{margin:16px 0 8px}.inv ol{text-align:start;padding-inline-start:24px;line-height:1.9}.inv .code{font-size:34px;font-weight:600;letter-spacing:6px;margin:8px 0 14px}.inv .b{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin-top:12px;border:0;border-radius:27px;font:inherit;font-size:18px;font-weight:600;cursor:pointer;text-decoration:none;background:#0d4f5c;color:#fff}.inv .g{background:#f0b355;color:#3a0d16}</style>
+<style>.inv{max-width:460px;margin:0 auto;padding:40px 20px 56px;text-align:center}.inv>img{display:block;margin:0 auto;border-radius:20px}.inv h1{margin:16px 0 8px}.inv ol{text-align:start;padding-inline-start:24px;line-height:1.9}.inv .code{font-size:34px;font-weight:600;letter-spacing:6px;margin:8px 0 14px}.inv .b{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin-top:12px;border:0;border-radius:27px;font:inherit;font-size:18px;font-weight:600;cursor:pointer;text-decoration:none;background:#0d4f5c;color:#fff}.inv [hidden]{display:none}.inv .b.soon{background:#dfe7e6;color:#33545b;cursor:default}.inv .g{background:#f0b355;color:#3a0d16}</style>
 </head>
 <body><main class="inv">
 <img src="../img/icon.png" width="84" height="84" alt="">
 <h1>وصلتك دعوة إلى أجرك</h1>
+<a class="b g" id="apple" hidden>نزّله على الآيفون من App Store</a>
+<a class="b g" id="google" hidden>نزّله على الأندرويد من Google Play</a>
 <div id="has" hidden><p>رمز دعوة صاحبك</p><div class="code" id="code" dir="ltr"></div>
-<button class="b g" id="copy">انسخ الرمز</button><a class="b" id="open">افتح الدعوة في التطبيق</a>
-<ol><li>نزّل تطبيق أجرك.</li><li>ارجع لهذه الصفحة والمس «افتح الدعوة في التطبيق».</li><li>أو افتح «أسطول الخير» من أعلى الشاشة الرئيسية واكتب الرمز.</li></ol></div>
+<button class="b" id="copy">انسخ الرمز</button><a class="b" id="open">افتح الدعوة في التطبيق</a>
+<ol><li>نزّل تطبيق أجرك من الزر فوق.</li><li>ارجع لهذه الصفحة والمس «افتح الدعوة في التطبيق».</li><li>أو افتح «أسطول الخير» من أعلى الشاشة الرئيسية واكتب الرمز.</li></ol></div>
 <p id="none">تطبيق مجاني للقرآن والختمة والأذكار ومواقيت الصلاة.</p>
 <a href="../">تعرّف على أجرك</a>
 </main><script>
+// Each phone sees its own store. Turn a store to true on the day the app is out there.
+const OUT = { apple: false, google: false };
+const STORE = { apple: 'https://apps.apple.com/app/id6852653110', google: 'https://play.google.com/store/apps/details?id=com.mosabalsaidi.ajrak' };
+const SOON = { apple: 'قريبًا على App Store', google: 'قريبًا على Google Play' };
+const ua = navigator.userAgent, android = /Android/i.test(ua), ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 0);
+for (const s of android ? ['google'] : ios ? ['apple'] : ['apple', 'google']) { const a = document.getElementById(s); a.hidden = false; if (OUT[s]) a.href = STORE[s]; else { a.textContent = SOON[s]; a.className = 'b soon'; } }
 const c = (location.hash.slice(1).toUpperCase().match(/^[2-9A-HJKMNP-Z]{7}$/) || [])[0], $ = (i) => document.getElementById(i);
 if (c) { $('has').hidden = false; $('none').hidden = true; $('code').textContent = c; $('open').href = 'ajrak://i/' + c; $('copy').onclick = async () => { try { await navigator.clipboard.writeText(c); $('copy').textContent = 'انتسخ الرمز'; } catch (e) { $('copy').textContent = 'انسخه يدويًا: ' + c; } }; }
 </script></body></html>
