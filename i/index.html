@@ -15,7 +15,7 @@
 <a class="b g" id="google" hidden>نزّله على الأندرويد من Google Play</a>
 <div id="has" hidden><p>رمز دعوة صاحبك</p><div class="code" id="code" dir="ltr"></div>
 <button class="b" id="copy">انسخ الرمز</button><a class="b" id="open">افتح الدعوة في التطبيق</a>
-<ol><li>نزّل تطبيق أجرك من الزر فوق.</li><li>ارجع لهذه الصفحة والمس «افتح الدعوة في التطبيق».</li><li>أو افتح «أسطول الخير» من أعلى الشاشة الرئيسية واكتب الرمز.</li></ol></div>
+<ol><li>نزّل تطبيق أجرك من الزر أعلاه.</li><li>ارجع إلى هذه الصفحة والمس «افتح الدعوة في التطبيق».</li><li>أو افتح «أسطول الخير» من أعلى الشاشة الرئيسية واكتب الرمز.</li></ol></div>
 <p id="none">تطبيق مجاني للقرآن والختمة والأذكار ومواقيت الصلاة.</p>
 <a href="../">تعرّف على أجرك</a>
 </main><script>
@@ -26,5 +26,5 @@ const SOON = { apple: 'قريبًا على App Store', google: 'قريبًا ع�
 const ua = navigator.userAgent, android = /Android/i.test(ua), ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 0);
 for (const s of android ? ['google'] : ios ? ['apple'] : ['apple', 'google']) { const a = document.getElementById(s); a.hidden = false; if (OUT[s]) a.href = STORE[s]; else { a.textContent = SOON[s]; a.className = 'b soon'; } }
 const c = (location.hash.slice(1).toUpperCase().match(/^[2-9A-HJKMNP-Z]{7}$/) || [])[0], $ = (i) => document.getElementById(i);
-if (c) { $('has').hidden = false; $('none').hidden = true; $('code').textContent = c; $('open').href = 'ajrak://i/' + c; $('copy').onclick = async () => { try { await navigator.clipboard.writeText(c); $('copy').textContent = 'انتسخ الرمز'; } catch (e) { $('copy').textContent = 'انسخه يدويًا: ' + c; } }; }
+if (c) { $('has').hidden = false; $('none').hidden = true; $('code').textContent = c; $('open').href = 'ajrak://i/' + c; $('copy').onclick = async () => { try { await navigator.clipboard.writeText(c); $('copy').textContent = 'نُسخ الرمز'; } catch (e) { $('copy').textContent = 'انسخه يدويًا: ' + c; } }; }
 </script></body></html>
