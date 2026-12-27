@@ -28,3 +28,10 @@ footer{border-top:1px solid var(--line);padding:24px 0;font-size:16px}footer .wr
 footer a,.quiet a{display:inline-flex;align-items:center;min-height:44px}
 .doc{width:min(680px,100% - 40px);margin:0 auto;padding:40px 0 72px}.doc h1{font-size:40px;color:var(--teal);margin:12px 0}.doc h2{font-size:22px;color:var(--wine);margin:28px 0 4px}
 @media (max-width:760px){.hero .wrap,.row,.quiet{grid-template-columns:1fr}.hero .wrap{padding-top:36px;gap:0}.hero .say{padding-bottom:36px}.crop{max-height:430px}.row{padding:52px 0;gap:32px}.row .phone,.row:nth-of-type(even) .phone{order:1}.band .three{grid-template-columns:1fr;justify-items:center}.band figure{max-width:270px}.quiet{padding:52px 0}}
+.sea{background:var(--deep);color:#fff;padding:72px 0}.sea .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center}
+.sea h2{font-size:clamp(32px,4.4vw,46px);margin-top:12px}.sea p{margin-top:12px;max-width:30em}.sea ol{margin:16px 0 0;padding-inline-start:1.3em}
+.soon.small{margin:0;padding:2px 16px;font-size:16px}
+.sum{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:24px!important}.sum span{text-align:center;line-height:1.4}.sum b{display:block;font-size:34px;line-height:1.2}.sum i{font-style:normal;font-size:26px}.sum .all{background:var(--gold);color:#3a0d16;border-radius:18px;padding:6px 20px}
+.sea .fine{font-size:15px;color:#c3d8d8}.fleet{width:100%;height:auto}.fleet .n{fill:#fff;font:600 15px "IBM Plex Sans Arabic",sans-serif;text-anchor:middle}
+.sea+.band{background:var(--teal)}
+@media (max-width:760px){.sea{padding:52px 0}.sea .wrap{grid-template-columns:1fr;gap:28px}}
