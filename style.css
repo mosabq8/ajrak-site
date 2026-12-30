@@ -35,3 +35,5 @@ footer a,.quiet a{display:inline-flex;align-items:center;min-height:44px}
 .sea .fine{font-size:15px;color:#c3d8d8}.fleet{width:100%;height:auto}.fleet .n{fill:#fff;font:600 15px "IBM Plex Sans Arabic",sans-serif;text-anchor:middle}
 .sea+.band{background:var(--teal)}
 @media (max-width:760px){.sea{padding:52px 0}.sea .wrap{grid-template-columns:1fr;gap:28px}}
+
+.dl{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}.dl .soon{margin:0;background:none;color:#fff6e8;box-shadow:inset 0 0 0 2px #ffffff55}.get{display:inline-flex;align-items:center;min-height:54px;padding:0 28px;border-radius:27px;background:#f0b355;color:#3a0d16;font-size:18px;font-weight:600;text-decoration:none}.get:focus-visible{outline:3px solid #fff;outline-offset:3px}
